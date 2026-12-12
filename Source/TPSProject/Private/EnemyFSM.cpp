@@ -115,9 +115,24 @@ void UEnemyFSM::AttackState()
 
 void UEnemyFSM::DamageState()
 {
+	
 }
 
 void UEnemyFSM::Die()
 {
+	Me->Destroy();
+}
+
+void UEnemyFSM::OnDamageProcess()
+{
+	HP--;
+	if (HP > 0)
+	{
+		CurrentState = EEnemyState::Damage;
+	}
+	else
+	{
+		CurrentState = EEnemyState::Die;
+	}
 }
 

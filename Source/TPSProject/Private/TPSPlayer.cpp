@@ -2,6 +2,7 @@
 
 #include "../Public/TPSPlayer.h"
 
+#include "Enemy.h"
 #include "PlayerAnim.h"
 #include "PlayerMoveComp.h"
 #include "Blueprint/UserWidget.h"
@@ -122,6 +123,13 @@ void ATPSPlayer::Fire()
 		if (HitInfo.GetComponent()->IsSimulatingPhysics())
 		{
 			HitInfo.GetComponent()->AddImpulseAtLocation(Camera->GetForwardVector() * 100000.0f, HitInfo.Location);
+		}
+
+
+		// HitInfo.GetActor()->GetDefaultSubobjectByName(TEXT("EnemyFSM"));
+		if (auto enemy = Cast<UEnemyFSM>(HitInfo.GetActor()->GetComponentByClass(UEnemyFSM::StaticClass())))
+		{
+			enemy->OnDamageProcess();
 		}
 	}
 }

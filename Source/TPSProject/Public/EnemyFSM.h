@@ -34,11 +34,13 @@ public:
 	virtual void TickComponent(float DeltaTime, ELevelTick TickType,
 	                           FActorComponentTickFunction* ThisTickFunction) override;
 	
+	UPROPERTY(EditAnywhere)
+	int32 MaxHP = 3;
+	int32 HP = MaxHP;
+
 	EEnemyState CurrentState = EEnemyState::Idle;
-	
 	float IdleDelay = 1.0f;
 	float CurrentTime = 0.0f;
-	
 	UPROPERTY(EditAnywhere, Category = FSM)
 	float AttackRange = 200.0f;
 	UPROPERTY(EditAnywhere, Category = FSM)
@@ -56,4 +58,6 @@ public:
 	void AttackState();
 	void DamageState();
 	void Die();
+	
+	void OnDamageProcess();
 };
